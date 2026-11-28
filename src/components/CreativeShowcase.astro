@@ -1,0 +1,91 @@
+---
+import { publicationUrl, notesUrl, series } from '../data/creative';
+import { getCreativePosts } from '../utils/creative-feed';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const Heading = full ? 'h1' : 'h2';
+const all = await getCreativePosts();
+const posts = full ? all : all.slice(0, 3);
+---
+<section class:list={['creative', { 'my-16': !full }]} aria-labelledby="creative-heading">
+  <div class="banner">
+    <svg class="orbit" viewBox="0 0 400 260" aria-hidden="true">
+      <g fill="none" stroke="#91a9bd" opacity=".6"><circle cx="245" cy="130" r="108"/><circle cx="245" cy="130" r="76"/><ellipse cx="245" cy="130" rx="145" ry="40" transform="rotate(-30 245 130)"/><path d="M0 130h400M245 0v260" stroke-dasharray="3 7"/></g>
+      <circle cx="245" cy="130" r="54" fill="#42627e"/><path d="M245 76a54 54 0 0 1 0 108 46 54 0 0 0 0-108Z" fill="#a8bdc8"/><g fill="#f1d9a8"><circle cx="90" cy="45" r="2"/><circle cx="340" cy="36" r="3"/><circle cx="132" cy="218" r="2"/><circle cx="365" cy="200" r="2"/></g>
+    </svg>
+    <div class="intro">
+      <p class="eyebrow">The creative side of HybridSec</p>
+      <Heading id="creative-heading" class="headline">Beyond the Known</Heading>
+      <p class="deck">Science fiction, satire and visual storytelling from HybridSec.</p>
+      <p class="mt-4 leading-relaxed">Understanding our world requires both evidence and imagination. Where our research examines the forces shaping civilization today, our creative work explores the worlds those forces might produce.</p>
+      <div class="flex flex-wrap gap-3 mt-6">
+        {!full && <a class="primary" href="/creative/">Explore Fiction &amp; Satire →</a>}
+        <a class:list={['secondary', { 'primary': full }]} href={publicationUrl}>Read on Substack ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+    {series.map(item => (
+      <article id={full ? item.id : undefined} class="series-card">
+        <div class:list={['artwork', item.id]} aria-hidden="true">
+          {item.id === 'fiction' ? (
+            <svg viewBox="0 0 300 130"><circle cx="177" cy="94" r="68" fill="#456b83"/><circle cx="188" cy="100" r="63" fill="#213b57"/><ellipse cx="177" cy="94" rx="108" ry="20" transform="rotate(-22 177 94)" fill="none" stroke="#bdcfda"/><path d="M45 34l34 14-33 8 8-11Z" fill="#e0e8ed"/><path d="M25 19h2m90 19h2m145-18h2m-8 65h2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+          ) : item.id === 'satire' ? (
+            <svg viewBox="0 0 300 130"><circle cx="150" cy="65" r="51" fill="#b69b74" stroke="#594534"/><ellipse cx="150" cy="65" rx="22" ry="51" fill="none" stroke="#594534"/><path d="M99 65h102M111 35q39 15 78 0M111 95q39-15 78 0" fill="none" stroke="#594534"/><g fill="#433638"><path d="M45 104h39l-7-18-4-24 10-20-19 9-13-9 7 20-5 24Z"/><path d="M216 104h39l-7-18-4-24 10-20-19 9-13-9 7 20-5 24Z"/></g><path d="M129 112h42l-8-21-6-29 13-24-20 11-20-11 13 24-6 29Z" fill="#843d39"/></svg>
+          ) : (
+            <svg viewBox="0 0 300 130"><rect x="49" y="12" width="202" height="106" fill="#ebdfc8"/><rect x="59" y="22" width="104" height="86" fill="#8ba5a5"/><circle cx="135" cy="44" r="14" fill="#d4a66e"/><path d="M59 97l34-49 30 29 15-19 25 37v13H59Z" fill="#354f54"/><rect x="174" y="22" width="67" height="39" fill="#a2b5ad"/><rect x="174" y="70" width="67" height="38" fill="#c4a277"/><path d="M181 28h48v20h-15l-9 7v-7h-24Z" fill="#f5eee0"/></svg>
+          )}
+        </div>
+        <div class="p-5">
+          <p class="label">{item.label}</p>
+          <h3 class="text-lg font-bold mt-1">{item.title}</h3>
+          <p class="mt-2 leading-relaxed">{item.description}</p>
+          {!full && <a class="text-link" href={`/creative/#${item.id}`}>Explore collection →</a>}
+          {full && item.id === 'visual' && <a class="text-link" href="/art/">Visit the art gallery →</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+  {posts.length > 0 && <div class="mt-10">
+    <h2 class="text-2xl font-bold mb-5">Latest from Substack</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {posts.map(post => <article class="series-card">
+        {post.image && <img src={post.image} alt={post.imageAlt ?? ''} loading="lazy" class="w-full aspect-video object-cover" />}
+        <div class="p-5">
+          {post.date && <time class="label" datetime={post.date}>{post.date}</time>}
+          <h3 class="text-lg font-bold mt-1"><a href={post.url}>{post.title}</a></h3>
+          <p class="mt-2 leading-relaxed">{post.description}</p>
+          <a class="text-link" href={post.url}>Read on Substack ↗</a>
+        </div>
+      </article>)}
+    </div>
+  </div>}
+  <div class="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 border border-gray-400 rounded-lg">
+    <div><h2 class="font-bold text-lg">Join the conversation</h2><p class="mt-1">Follow our creative work on Substack. Fiction and satire are distinct from our evidence-based research.</p></div>
+    <div class="flex flex-wrap gap-4"><a class="text-link" href={notesUrl}>Read Notes ↗</a><a class="text-link" href={publicationUrl}>Subscribe on Substack ↗</a></div>
+  </div>
+</section>
+<style>
+  .banner { position:relative; isolation:isolate; overflow:hidden; background:#142335; color:#edf2f7; padding:clamp(1.5rem,5vw,3.5rem); border-radius:1rem; }
+  .intro { position:relative; max-width:38rem; }
+  .orbit { position:absolute; z-index:-1; right:0; top:50%; transform:translateY(-50%); width:min(42%,400px); opacity:.35; }
+  .eyebrow { color:#f0d4a7; text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; font-weight:700; }
+  .headline { font-size:clamp(2rem,5vw,3.5rem); font-weight:700; line-height:1.1; margin-block:.65rem; }
+  .deck { font-size:1.2rem; font-weight:600; }
+  .primary,.secondary { padding:.7rem 1rem; border-radius:.4rem; font-weight:600; border:1px solid #f0d4a7; }
+  .primary { background:#f0d4a7; color:#172435; }
+  .secondary:not(.primary) { color:#fff; background:#142335; }
+  .series-card { background:#fff; color:#223044; border:1px solid #cfd6dd; border-radius:.65rem; overflow:hidden; scroll-margin-top:6rem; }
+  :global(.dark) .series-card { background:#1f2937; color:#edf1f6; border-color:#3c4a5c; }
+  .artwork { aspect-ratio: 300/130; }
+  .artwork svg { width:100%; height:100%; display:block; }
+  .fiction { background:#132339; }
+  .satire { background:#d5bc95; }
+  .visual { background:#4c6264; }
+  .label { font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; color:#72512c; font-weight:700; }
+  :global(.dark) .label { color:#e9c78f; }
+  .text-link { display:inline-block; margin-top:.65rem; color:#235779; text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+  :global(.dark) .text-link { color:#a8d3ef; }
+  a:focus-visible { outline:3px solid #659fd0; outline-offset:3px; }
+  @media (max-width:850px) { .orbit { opacity:.12; width:85%; } }
+</style>

@@ -4,6 +4,7 @@ import HeroSection from '../components/HeroSection.astro';
 import FeaturedTopics from '../components/FeaturedTopics.astro';
 import LatestPosts from '../components/LatestPosts.astro';
 import Newsletter from '../components/Newsletter.astro';
+import CreativeShowcase from '../components/CreativeShowcase.astro';
 import { getCollection } from 'astro:content';
 
 // Get all posts
@@ -33,6 +34,7 @@ const latestPosts = posts.slice(0, 6);
       <LatestPosts posts={latestPosts} />
     </div>
     
+    <CreativeShowcase />
     <Newsletter />
   </div>
 </Layout>
