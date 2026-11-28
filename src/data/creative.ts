@@ -1,6 +1,5 @@
-export const publicationUrl = 'https://hybridsecblog.substack.com/';
+export const profileUrl = 'https://substack.com/@hybridsecblog';
 export const notesUrl = 'https://substack.com/@hybridsecblog/notes';
-export const feedUrl = new URL('feed', publicationUrl).href;
 
 export interface CreativePost {
   title: string;

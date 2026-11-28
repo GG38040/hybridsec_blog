@@ -1,11 +1,9 @@
 ---
-import { publicationUrl, notesUrl, series } from '../data/creative';
-import { getCreativePosts } from '../utils/creative-feed';
+import { profileUrl, notesUrl, series, curatedPosts } from '../data/creative';
 interface Props { full?: boolean }
 const { full = false } = Astro.props;
 const Heading = full ? 'h1' : 'h2';
-const all = await getCreativePosts();
-const posts = full ? all : all.slice(0, 3);
+const posts = full ? curatedPosts : curatedPosts.slice(0, 3);
 ---
 <section class:list={['creative', { 'my-16': !full }]} aria-labelledby="creative-heading">
   <div class="banner">
@@ -20,7 +18,7 @@ const posts = full ? all : all.slice(0, 3);
       <p class="mt-4 leading-relaxed">Understanding our world requires both evidence and imagination. Where our research examines the forces shaping civilization today, our creative work explores the worlds those forces might produce.</p>
       <div class="flex flex-wrap gap-3 mt-6">
         {!full && <a class="primary" href="/creative/">Explore Fiction &amp; Satire →</a>}
-        <a class:list={['secondary', { 'primary': full }]} href={publicationUrl}>Read on Substack ↗</a>
+        <a class:list={['secondary', { 'primary': full }]} href={profileUrl}>Read on Substack ↗</a>
       </div>
     </div>
   </div>
@@ -41,13 +39,14 @@ const posts = full ? all : all.slice(0, 3);
           <h3 class="text-lg font-bold mt-1">{item.title}</h3>
           <p class="mt-2 leading-relaxed">{item.description}</p>
           {!full && <a class="text-link" href={`/creative/#${item.id}`}>Explore collection →</a>}
-          {full && item.id === 'visual' && <a class="text-link" href="/art/">Visit the art gallery →</a>}
+          {full && <a class="text-link" href={item.id === 'fiction' ? profileUrl : notesUrl}>Discover more on Substack ↗</a>}
+          {full && item.id === 'visual' && <div><a class="text-link" href="/art/">Visit the art gallery →</a></div>}
         </div>
       </article>
     ))}
   </div>
   {posts.length > 0 && <div class="mt-10">
-    <h2 class="text-2xl font-bold mb-5">Latest from Substack</h2>
+    <h2 class="text-2xl font-bold mb-5">Featured from Substack</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       {posts.map(post => <article class="series-card">
         {post.image && <img src={post.image} alt={post.imageAlt ?? ''} loading="lazy" class="w-full aspect-video object-cover" />}
@@ -62,7 +61,7 @@ const posts = full ? all : all.slice(0, 3);
   </div>}
   <div class="mt-8 flex flex-wrap items-center justify-between gap-4 p-5 border border-gray-400 rounded-lg">
     <div><h2 class="font-bold text-lg">Join the conversation</h2><p class="mt-1">Follow our creative work on Substack. Fiction and satire are distinct from our evidence-based research.</p></div>
-    <div class="flex flex-wrap gap-4"><a class="text-link" href={notesUrl}>Read Notes ↗</a><a class="text-link" href={publicationUrl}>Subscribe on Substack ↗</a></div>
+    <div class="flex flex-wrap gap-4"><a class="text-link" href={notesUrl}>Read Notes ↗</a><a class="text-link" href={profileUrl}>Follow on Substack ↗</a></div>
   </div>
 </section>
 <style>
