@@ -1,11 +1,12 @@
 ---
-title: "The Architecture of Unseen Worlds"
-description: "Two experiments in the HybridSec Emergent Encoding Research Program test whether planetary orbital harmonics describe the past or predict the planets we have yet to discover."
+title: "Before the First Planet"
+description: "Do young stars and their disks create the conditions that determine where future worlds are likely to form? HybridSec examines 6,488 exoplanets and revisits a decade-old forecast."
 pubDate: 2026-12-28
 topic: "space"
-tags: ["Emergence", "Exoplanets", "Astrophysics", "HybridSec Science Lab"]
-featuredImage: "/images/blog/architecture-of-unseen-worlds/harmonic-orbital-replication.png"
-featuredImageAlt: "Comparison of raw neighboring period ratios and gap-filled harmonic assignments"
+tags: ["Planet formation", "Emergence", "Exoplanets", "HybridSec Science Lab"]
+featuredImage: "/images/blog/architecture-of-unseen-worlds/hl-tauri-alma-hero.jpg"
+featuredImageAlt: "Actual ALMA observation of the concentric rings and gaps in the disk around HL Tauri"
+featuredImageCaption: "The protoplanetary disk around HL Tauri, observed at millimeter wavelengths. Credit: ALMA (ESO/NAOJ/NRAO)."
 author:
   name: "yankee0one"
   bio: "Former documentary junky turned pilot, turned sailor, turned cyborg"
@@ -13,111 +14,104 @@ author:
 draft: false
 ---
 
-*Can the mathematical structure of a planetary system reveal planets we have yet to discover?*
+*Does the birth of a star leave an imprint on the worlds that form around it?*
 
-There is a peculiar quality to the way nature organizes itself. A sunflower's seeds form spirals. Crystals develop repeating geometries. A rotating fluid can organize into vortices. None of these structures requires a separate instruction for every component. The order arises from the rules, constraints and history of the system from which it emerges.
+In 2020, astronomers surveying the Ophiuchus molecular cloud detected two rings and two gaps around IRS 63, a protostar less than 500,000 years old. The star was still growing. Material from the surrounding cloud continued to feed its disk. Yet the dust had already organized into distinct concentric structures.
 
-That observation motivates a question at the center of HybridSec's Emergent Encoding Research Program: when a new structure emerges, does it reshape its environment in a way that constrains the structures that emerge next?
+The [discovery, published in Nature](https://doi.org/10.1038/s41586-020-2779-6), raises an intriguing question. Are young planets creating these structures, or are some of the structures creating the conditions in which young planets are most likely to form?
 
-A planetary system provides a particularly compelling laboratory. A collapsing cloud produces a star and a surrounding disk. The star, the disk and later the growing planets alter one another. The final architecture may preserve a record of some of those interactions.
+A newborn star does not appear in an empty universe. Its mass, rotation, magnetic field and radiation alter the environment around it. The gas and dust respond to these forces. Matter accumulates, pressure changes, and growing bodies begin to exert gravitational influences of their own.
 
-But finding a mathematical pattern in that architecture is not the same as demonstrating that it can predict an unseen world.
+We see related processes elsewhere in nature: the arrangement of seeds in a sunflower, the repeating geometry of crystals, the vortices that emerge in turbulent fluids. Existing structures change the conditions under which further structures develop. A sunflower does not need an instruction for the position of every seed.
 
-In two exploratory experiments, HybridSec tested that distinction using a frozen catalog of 6,488 confirmed exoplanets, and a set of orbital predictions published nearly a decade ago.
+We call the physical information carried from one stage of organization into the next **emergent encoding**. In the case of planets, our question is whether the early history of the star and disk leaves enough information in their later architecture to predict something about the worlds that emerge.
 
-## A forecast written in 2017
+To begin investigating, HybridSec assembled a catalog of 6,488 confirmed exoplanets orbiting 4,877 cataloged hosts.
 
-On September 25, 2017, Markus J. Aschwanden and Felix Scholkmann published [*Exoplanet Predictions Based on Harmonic Orbit Resonances*](https://doi.org/10.3390/galaxies5040056). Their approach modeled adjacent orbital periods using a limited set of small-integer ratios. A 3:2 relationship, for example, means that the inner planet completes three circuits in the time the outer planet completes two.
+## The rhythm of planetary systems
 
-Such ratios are attractive because gravitational interactions can reinforce particular orbital configurations. However, a ratio close to 3:2 is not, by itself, evidence that two planets are dynamically locked in resonance. Establishing that generally requires information about the evolution of the relevant resonant angles.
+Imagine two planets orbiting a star. One takes 10 days to complete an orbit, the other 15. Every third orbit of the inner world coincides in elapsed time with the second orbit of its neighbor. Their orbital periods have a 3:2 relationship.
 
-Aschwanden and Scholkmann reported that 73 percent of their fitted harmonic ratios belonged to three categories: 3:2, 5:3 and 2:1. They also described 171 potential missing exoplanets. That second claim provides an unusually valuable opportunity: later observations can confront forecasts made before those observations were available.
+These relationships are not merely mathematical curiosities. When gravitational encounters recur at regular intervals, small interactions can accumulate and alter the evolution of both orbits. Kepler-223 is an extraordinary example: four planets form a resonant chain, with successive orbital period ratios approximately 4:3, 3:2 and 4:3. In 2016, researchers led by Sean Mills [showed](https://doi.org/10.1038/nature17445) that this architecture could emerge naturally as planets migrated through a disk and became gravitationally coupled.
 
-## HS-EE-002: Reconstructing the harmonic architecture
+How common are such relationships?
 
-Our first experiment extended the harmonic analysis to the December 28, 2026, snapshot of NASA's Exoplanet Archive. Among 6,488 confirmed planets, we identified 1,597 neighboring detected orbital pairs in 1,062 host systems. These are consecutive *detections*, not necessarily consecutive planets.
+We calculated the orbital-period ratios of 1,597 neighboring detected planet pairs in our catalog. Of these, 301 were within 2% of seven simple ratios proposed in earlier harmonic research. But the more interesting result was not how many approached an integer relationship. It was where they fell relative to it.
 
-We separated two questions: how frequently do observed periods lie close to the proposed ratios, and how well can a harmonic model reconstruct the observed architecture after inserting hypothetical missing orbits?
+We found 87 pairs within 2% of a 3:2 ratio, nearly twice the 45 in the neighboring, equally wide comparison intervals. Of those 87, 69 lay just above 3:2 and only 18 just below. A similar asymmetry appeared near 2:1: 46 above, eight below.
 
-<div class="my-6 [&_table]:w-full [&_tr]:border-b [&_tr]:border-gray-300 dark:[&_tr]:border-gray-700 [&_th]:py-2 [&_th:first-child]:text-left [&_td]:py-2 [&_td]:align-top [&_td:first-child]:pr-4 [&_td:last-child]:tabular-nums">
+![Measured counts of neighboring planets lying above and below the 3:2 and 2:1 ratios](/images/blog/architecture-of-unseen-worlds/orbital-asymmetry.png)
 
-| Measurement | Result |
-| --- | ---: |
-| Observed pairs within 2% of any of seven ratios | 301 / 1,597 (18.85%) |
-| Observed pairs within 2% of the three dominant ratios | 197 / 1,597 (12.34%) |
-| Reconstructed systems | 349 |
-| Hypothetical orbits inserted by the reconstruction | 550 |
-| Reconstructed steps assigned to the three dominant ratios | 76.41% |
-| Original study's fitted top-three share | 73% |
+There is a physical story behind this result. In 2012, astronomers Yoram Lithwick and Yanqin Wu [described](https://doi.org/10.1088/2041-8205/756/1/L11) how gravitational interactions and the dissipation of orbital energy can push planets that lie near resonance toward slightly wider separations.
 
-</div>
+Our catalog independently recovers this known feature of planetary systems. The skew toward wider ratios is a particularly compelling example of an evolutionary process leaving behind a recognizable statistical signature. It is not proof that the planets were laid out by the star at birth. Indeed, it shows how the planets themselves can rewrite the architecture.
 
-The reconstructed model broadly reproduces the earlier fitted pattern. On the reconstructed indices, the median system-level distance error was 1.68 percent for the harmonic model, compared with 3.42 percent for a geometric-spacing model. But those 550 hypothesized orbits are not planets we have discovered. They represent additional freedom in fitting an architecture we already know.
+This is already an example of the broader phenomenon we want to study: the emergence of one structure changes the physical conditions that govern the next.
 
-The raw data nevertheless show a localized feature near 3:2. Within the full sample, 87 pairs lie within the fixed central window around 3:2, versus 45 in the two adjoining sidebands of equal combined log width. The host-resampled excess is 2.63 per 100 observed pairs (95 percent interval: 1.13 to 4.22). The corresponding central excess near 2:1 is not established, and the Kepler transit-only subset provides weaker support. Both ratios display an asymmetry toward slightly wider separations in the full sample.
+## Can the star itself leave a signature?
 
-This is consistent with the possibility of dynamical processes sculpting planetary orbits. For example, [Lithwick and Wu (2012)](https://doi.org/10.1088/2041-8205/756/1/L11) showed how interactions and dissipation can drive initially near-resonant planets just wide of resonance. It does not require a resonant imprint left by a newborn star.
+Planetary interactions can explain some of the patterns we observe today. But what happens earlier, before large planets dominate the structure of the disk?
 
-We then withheld whole systems from model training. On 183 held-out orbital pairs from 135 hosts, the harmonic density's mean log score was 0.10616, almost identical to the flexible kernel-density baseline's 0.10476. The difference, 0.00139, had a host-resampled 95 percent interval of −0.03571 to 0.04147. The data do not establish a reliable predictive advantage.
+A rotating star establishes a useful physical reference point called the **corotation radius**. At this distance, orbiting material has the same angular speed as the star. For a roughly solar-mass star rotating once every five days, that radius is about 0.057 astronomical units. Change the star's mass or its rotation rate and the radius changes.
 
-[![Held-out comparison of the harmonic and statistical orbital-ratio models](/images/blog/architecture-of-unseen-worlds/harmonic-heldout-density.png)](/images/blog/architecture-of-unseen-worlds/harmonic-heldout-density.png)
+A magnetic field coupled to a rotating young star can influence the inner disk. Gas pressure, thermal transitions and disk self-gravity can create other characteristic distances. These are physically plausible mechanisms by which the state of an emerging star-disk system can constrain the organization of material around it. They do not imply evenly spaced rings throughout every disk.
 
-The lesson is important: a model can compress a known architecture into elegant ratios without possessing equivalent power to predict an unknown one.
+We asked whether the planets in the existing catalog preferentially orbit at simple multiples or fractions of their host star's rotation period. The initial test involved 162 planets around 132 TESS host stars. Roughly 6.06% of the host-weighted orbital alignments were within 2% of the predefined ratios; randomly exchanging stellar rotation periods among comparable hosts produced 5.94%.
 
-## HS-EE-003: The decade-later prediction test
+![Observed orbital alignment compared with the result of randomized stellar rotation periods](/images/blog/architecture-of-unseen-worlds/stellar-spin-comparison.png)
 
-The second experiment returned to Table 2 of the 2017 paper rather than fitting new forecasts to our modern catalog.
+In this sample, present-day rotation offered no detectable excess alignment. But only 613 of the 4,877 cataloged stars had a reported rotation period, and just 498 had all three of the stellar quantities we initially wanted to study: mass, age and rotation.
 
-Two source issues required care. The article describes 171 predictions, but its published table contains 175 parenthesized orbital positions across 62 named systems. We retained all 175 rather than choosing four to omit. The table also labels its distance coordinate in astronomical units, yet its printed values do not agree with known absolute semimajor axes. We treated the values as a relative distance coordinate and used Kepler's period–distance relation to calibrate each eligible system against historical, unparenthesized orbits. We cannot establish the reason for the printed unit discrepancy.
+More importantly, a star's rotation evolves. The rotation period of a mature star is not a direct measurement of how fast it was rotating while its disk was assembling planets.
 
-This yielded 156 usable forecast positions in 67 gaps across 58 linked systems. Calibration used confirmed planets dated no later than 2016 and Kepler's DR25 candidate periods, not later discovery periods. The [DR25 delivery log](https://exoplanetarchive.ipac.caltech.edu/docs/q1_q17dr25_koi_log.pdf) documents closure of that table in August 2017, before publication. To avoid ambiguity in the NASA catalog's year-only discovery field, the primary outcome window begins in 2018.
+This changes what we need to observe. The place to look for an imprint of stellar birth may be among young stars whose disks are still forming, rather than solely among mature systems whose original conditions have been altered by billions of years of evolution.
 
-The primary sample contained nine later confirmations among the 61 linked forecast hosts. Five were already known Kepler candidates; one additional orbit lay near an unparenthesized historical slot; and three were other later detections, all outside eligible forecast gaps. Four later confirmations fell within the eligible gaps, but all four were associated with prepublication candidates.
+## Could we use orbital structure to find another world?
 
-This leaves **zero independent new confirmed orbits inside the eligible gaps for the primary statistical test**. It is an inconclusive result, not evidence that all 156 calibrated positions are empty.
+In September 2017, physicists Markus Aschwanden and Felix Scholkmann [published a study](https://doi.org/10.3390/galaxies5040056) describing possible locations of 171 undiscovered exoplanets, based on small-integer orbital-period ratios.
 
-As a sensitivity check, we allowed later confirmations of known candidates. At a multiplicative 10 percent period tolerance, one of four in-gap confirmations matched a printed harmonic prediction. An equally spaced logarithmic baseline with the same number of slots and identical bounds also matched one. Ten thousand random, log-uniform slot placements yielded a mean of 0.462 matches, with at least one match in approximately 40 percent of simulations. Those outcomes are contaminated by historical candidate information and cannot establish independent prediction skill.
+It was an appealing proposal. If planets tend to occupy particular relationships, then an empty position in that sequence might be an excellent place to search for another world.
 
-### Two revealing systems
+We applied the approach to our updated catalog. Among the models reconstructed for 349 planetary systems, 76% of the assigned steps fell into three dominant harmonic categories (3:2, 5:3 and 2:1), close to the original study's 73%. Achieving that fit involved inserting 550 hypothesized positions. These are model-inferred gaps, not a list of discovered planets.
 
-One apparent success illustrates the hazard. Kepler-1802 b has a current catalog period of 15.45 days, near the 16.55-day harmonic forecast. Yet NASA's [system records](https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-1802) identify the same object as KOI-2174.03, already listed at approximately 7.73 days in the older catalog. Its revised period, nearly double the original, made the later confirmation look like a new predicted planet. Once we matched candidate identity rather than period alone, the apparent independent hit disappeared. The geometric baseline predicts 16.56 days, essentially the same result.
+An even better test was waiting in the historical record. We returned to the 2017 forecasts and looked for worlds confirmed after their publication.
 
-A genuinely new discovery arrived even earlier. On December 14, 2017, [NASA announced Kepler-90i](https://www.nasa.gov/news-release/artificial-intelligence-nasa-data-used-to-discover-eighth-planet-circling-distant-star/), with a period of approximately 14.45 days. We examined it separately because its exact announcement date is known, although the primary window excludes 2017. The relevant printed prediction calibrates to 22.50 days, almost identical to the geometric baseline's 22.49 days. Both miss at tolerances of 5, 10 and 20 percent.
+One arrived only three months later. NASA [announced Kepler-90i on December 14, 2017](https://www.nasa.gov/news-release/artificial-intelligence-nasa-data-used-to-discover-eighth-planet-circling-distant-star/). The rocky planet orbited its star every 14.45 days. The calibrated historical harmonic forecast for the corresponding gap was 22.50 days.
 
-[![Two historical prediction cases: a missed independent discovery and a revised period of an existing candidate](/images/blog/architecture-of-unseen-worlds/decade-later-prediction-test.png)](/images/blog/architecture-of-unseen-worlds/decade-later-prediction-test.png)
+Another planet, Kepler-1802 b, seemed a better match. Its cataloged period was 15.45 days against a forecast of 16.55 days. But an examination of the [earlier Kepler observations](https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-1802) revealed that astronomers had already identified this candidate before the forecast appeared. Its original estimated period was 7.73 days; later validation doubled the estimated period. It was not an independently forecast new world.
 
-This is not a comprehensive verdict on the historical forecasts. A planet may exist without transiting its star, or its transit signal may be too faint to identify. Some target stars received much more observation than others. The present experiment conditions on cataloged discoveries and does not yet incorporate target-by-target coverage, planet radius distributions or detection efficiencies. NASA makes [Kepler injection and recovery products](https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html) available for that more demanding next stage.
+![The two historical Kepler cases, with forecast and measured orbital periods](/images/blog/architecture-of-unseen-worlds/decade-later-prediction-test.png)
 
-## Where might the encoding occur?
+We found nine later confirmations in the matched historical systems from 2018 onward, and none represented an independent new discovery inside the eligible forecast gaps. The lack of new discoveries makes the historical sample too small to judge the forecasts fairly. It does not establish that those positions are empty.
 
-The larger hypothesis remains fascinating. If the arrival of one structure changes the likelihood of another, then the distribution of planets could contain measurable information about the events that preceded them.
+In a separate comparison on orbital pairs withheld from training, a harmonic model and a model that simply learned the distribution of measured period ratios performed almost identically. Harmonic fitting is a useful way to describe architectures, but our present experiments have not shown that it is a better way to discover planets.
 
-A young star and its disk are not a blank slate. Accretion, gas pressure, magnetic fields, temperature transitions and gravitational interactions organize material. Advanced observations already reveal dust rings, gaps, vortices and spirals. [The Max Planck Institute for Astronomy](https://www.mpia.de/en/independent-research-groups/exoworlds-imaging/research/protoplanets) describes several possible origins of these features, including embedded planets, magnetic processes and condensation or sublimation boundaries. Some structures may be sites conducive to future formation; others may be consequences of planets already present.
+## The first structures
 
-A separate question raised by LIGO is whether the changing gravitational field of a forming star might influence the disk. It is essential to distinguish propagating gravitational radiation from ordinary gravity-driven density and pressure waves. [LIGO's scientific collaboration](https://ligo.org/science-summaries/O1NarrowBandCW/) explains why asymmetric, time-varying mass distributions can radiate gravitational waves whereas a perfectly symmetric spinning body does not. Increasing stellar mass changes the gravitational potential, but does not by itself produce persistent concentric gravitational wells. Nor does an observation of waves from a compact binary establish such a mechanism in a forming planetary disk.
+Return to IRS 63. We now know that rings and gaps exist around young protostars while the stars are still accreting material.
 
-The useful scientific question is therefore not whether we can find integers in planetary data. It is whether a star and disk's initial conditions create reproducible, measurable probability distributions for future planetary architecture that are not already explained by established formation and migration processes.
+This is the stage of planetary formation at which we want to concentrate our research. If radial structures in the disk establish preferred locations for accumulating matter, and those structures are related to the dynamics of the emerging star, then we may be able to build a probability map of where future bodies are likely to form.
 
-In principle, such a model might estimate a distribution of orbital periods, planet masses and multiplicities using a star's mass, rotation, formation epoch and disk properties. It would not predict an exact system from three stellar parameters unless the evidence established that those parameters were sufficient.
+There are several competing explanations for rings and gaps. A growing planet can clear material from its orbit. Magnetic processes can produce changes in gas pressure. Regions of the disk where particular materials change phase can influence dust accumulation. Conventional hydrodynamic density waves can also redistribute matter. The challenge is to separate these effects rather than assume all concentric structures share a common cause.
 
-## The next observation
+We also considered whether gravitational waves from a developing star could create preferential zones. LIGO has demonstrated that dynamic, asymmetric mass distributions radiate disturbances in spacetime. But [gravitational radiation](https://ligo.org/science-summaries/O1NarrowBandCW/) is different from a pressure or density wave in a disk, and an increasing spherical stellar mass does not create a series of stable concentric gravitational wells. No evidence from our analysis establishes gravitational radiation as a planet-forming mechanism.
 
-The next HybridSec experiment should ask whether the stellar and disk variables improve predictions on entirely unseen systems after traditional disk physics, observational selection and known planetary interactions are accounted for. A parallel early-disk experiment should compare ring positions with dynamical scales defined in advance, separating disks with evidence of embedded planets from younger systems where the origin of the structure is less certain.
+The broader idea is testable without requiring that particular mechanism.
 
-The most valuable outcome will not be a visually compelling pattern. It will be an increase in predictive information: a model that assigns higher calibrated probability to future observations than its competitors, and does so before the observations are made.
+Imagine gathering measurements of hundreds of young stars and their disks, including stellar mass, rotation, age, magnetic field, disk dimensions and the radii of observed rings. We can ask whether ring positions align with characteristic dynamical scales predicted from the physical properties of the star, before examining those positions. The comparison must include disk-based explanations, and must distinguish systems with known embedded planets from systems where none has yet been detected.
 
-That is the difference between discovering the appearance of order and discovering something about how nature generates it.
+The point is not to expect the same planetary architecture around every star. It is to find out whether the physical state of one emerging structure makes certain subsequent structures more probable than others.
+
+If nature leaves that information in its developing systems, perhaps a sufficiently careful observer can learn to read it.
 
 ---
 
-*Research note: HS-EE-002 is an independent new-sample methodological replication, not an exact reconstruction of the original authors' unprovided code or archival sample. HS-EE-003 is an exploratory historical forecast audit. The primary test uses a deliberately conservative year cutoff and identity-based historical candidate exclusion; the verified December 2017 discovery is a supplemental case. Neither experiment establishes a natal stellar imprint. All counts, fitted positions, scoring rules, frozen inputs and reproducible code are preserved in the accompanying research package. The article is a research-program report, not a peer-reviewed finding.*
+### Sources and further reading
 
-### References and data
-
-- Aschwanden, M. J., & Scholkmann, F. (2017). [Exoplanet Predictions Based on Harmonic Orbit Resonances](https://doi.org/10.3390/galaxies5040056). *Galaxies*, 5(4), 56. Table 2 used under the article's open-access license.
-- NASA Exoplanet Archive. [Planetary Systems Composite Parameters](https://exoplanetarchive.ipac.caltech.edu/docs/API_PSCompPars_columns.html). Frozen 6,488-planet catalog, retrieved December 28, 2026.
-- NASA Exoplanet Archive. [Kepler DR25 KOI delivery log](https://exoplanetarchive.ipac.caltech.edu/docs/q1_q17dr25_koi_log.pdf); [Kepler-1802 system record](https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-1802); [Kepler data products](https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html).
-- NASA (2017). [Artificial Intelligence, NASA Data Used to Discover Eighth Planet Circling Distant Star](https://www.nasa.gov/news-release/artificial-intelligence-nasa-data-used-to-discover-eighth-planet-circling-distant-star/).
-- Lithwick, Y., & Wu, Y. (2012). [Resonant Repulsion of Kepler Planet Pairs](https://doi.org/10.1088/2041-8205/756/1/L11). *The Astrophysical Journal Letters*, 756, L11.
-- Max Planck Institute for Astronomy. [Protoplanets](https://www.mpia.de/en/independent-research-groups/exoworlds-imaging/research/protoplanets).
-- LIGO Scientific Collaboration. [Hunting for gravitational waves from known pulsars within a narrow range of candidate frequencies](https://ligo.org/science-summaries/O1NarrowBandCW/).
+- HL Tauri image, ALMA (ESO/NAOJ/NRAO). [ESO source](https://www.eso.org/public/images/eso1436a/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Segura-Cox et al. (2020), [Four annular structures in a protostellar disk less than 500,000 years old](https://doi.org/10.1038/s41586-020-2779-6), *Nature*.
+- Mills et al. (2016), [A resonant chain of four transiting, sub-Neptune planets](https://doi.org/10.1038/nature17445), *Nature*.
+- Lithwick and Wu (2012), [Resonant Repulsion of Kepler Planet Pairs](https://doi.org/10.1088/2041-8205/756/1/L11), *ApJL*.
+- Aschwanden and Scholkmann (2017), [Exoplanet Predictions Based on Harmonic Orbit Resonances](https://doi.org/10.3390/galaxies5040056), *Galaxies*.
+- NASA Exoplanet Archive, [Planetary Systems Composite Parameters](https://exoplanetarchive.ipac.caltech.edu/docs/API_PSCompPars_columns.html) and [Kepler data products](https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html). Catalog snapshot retrieved December 28, 2026.
+- HybridSec Science Lab: HS-EE-001, Planetary Architecture Atlas; HS-EE-002, Harmonic Orbital Replication; HS-EE-003, Decade-Later Prediction Test. Frozen datasets, complete methods and scripts are available in the [accompanying research package (ZIP)](/data/HybridSec_Before_the_First_Planet_Research_v0.2.0.zip).
