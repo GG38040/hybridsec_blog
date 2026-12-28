@@ -21,6 +21,8 @@ The validation pipeline performs Astro type checking, ESLint analysis, a product
 
 ## Publishing
 
+Use `yankee0one` for the site owner. Never publish the owner's real name or email addresses. Follow the [publishing rules](AGENTS.md) before each release.
+
 Posts live in `src/content/blog` and are validated by `src/content.config.ts`. Set `draft: true` in front matter to exclude a post from listings, individual routes, RSS, and the generated sitemap.
 
 Netlify deploys the static `dist` output from `main`. Newsletter submissions use Netlify Forms.
